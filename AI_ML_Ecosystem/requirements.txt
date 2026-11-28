@@ -1,0 +1,64 @@
+# AI_ML_Ecosystem: Python packages used by the 28 notebooks
+#
+# Install everything:   pip install -r requirements.txt
+# (Each notebook also starts with its own small `!pip install` cell, so you can run any
+#  notebook on its own, for example in Google Colab, without installing the whole list.)
+#
+# Versions are intentionally NOT pinned here so that the file also works on Google Colab,
+# which ships its own versions. The exact versions the notebooks were executed with are listed
+# in requirements-tested-versions.txt (use that file if you want to reproduce our environment).
+
+# --- 01 Data handling and numerical computing
+numpy
+pandas
+scipy
+
+# --- 02 Data visualization
+matplotlib
+seaborn
+plotly
+
+# --- 03 Traditional machine learning
+scikit-learn
+xgboost
+lightgbm
+catboost
+statsmodels
+
+# --- 04 Deep learning
+torch
+torchvision
+tensorflow          # on a CPU-only machine, `tensorflow-cpu` is a lighter alternative
+keras               # Keras 3 (multi-backend); also installed together with TensorFlow
+
+# --- 05 NLP and generative AI
+nltk                # NLTK data (punkt, stopwords, ...) is downloaded from inside the notebook
+spacy               # then run:  python -m spacy download en_core_web_sm
+transformers
+tokenizers
+sentence-transformers
+langchain-core
+langchain-text-splitters
+llama-index-core
+
+# --- 06 Computer vision
+opencv-python-headless    # use `opencv-python` instead if you want cv2.imshow windows on a desktop
+
+# --- 07 Model optimization and experiment tracking
+optuna
+mlflow
+wandb
+tensorboard
+
+# --- 08 Hardware and model deployment
+onnx
+onnxruntime           # for an NVIDIA GPU use `onnxruntime-gpu` INSTEAD (do not install both)
+onnxscript
+skl2onnx
+# TensorRT is NOT listed: it needs an NVIDIA GPU, a matching driver and CUDA (see notebook 08/03).
+
+# --- Running the notebooks
+notebook
+ipykernel
+pillow
+joblib
