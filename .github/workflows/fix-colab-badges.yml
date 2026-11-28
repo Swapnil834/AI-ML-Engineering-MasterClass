@@ -1,0 +1,58 @@
+name: Fix Colab notebook links
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'AI_ML_Ecosystem/**/*.ipynb'
+      - '.github/workflows/fix-colab-badges.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix-colab-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Replace placeholder Colab links
+        id: fix
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path('AI_ML_Ecosystem')
+          pattern = re.compile(r'(?<=\]\()https://colab\.research\.google\.com/github/[^)]+(?=\))')
+          changed = []
+          for notebook in root.rglob('*.ipynb'):
+              text = notebook.read_text(encoding='utf-8')
+              target = (
+                  'https://colab.research.google.com/github/'
+                  'amasick/AI-ML-Engineering-MasterClass/blob/main/'
+                  + notebook.as_posix()
+              )
+              updated, count = pattern.subn(target, text)
+              if count and updated != text:
+                  notebook.write_text(updated, encoding='utf-8')
+                  changed.append(str(notebook))
+          print(f'Fixed Colab links in {len(changed)} notebook(s).')
+          for path in changed:
+              print(path)
+          PY
+
+      - name: Commit and push fixes
+        run: |
+          if [ -z "$(git status --porcelain -- 'AI_ML_Ecosystem/**/*.ipynb')" ]; then
+            echo 'No notebook links need fixing.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- 'AI_ML_Ecosystem/**/*.ipynb'
+          git commit -m 'Fix Colab links for ecosystem notebooks'
+          git push
